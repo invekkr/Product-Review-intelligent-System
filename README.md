@@ -13,6 +13,16 @@ A multi-category e-commerce review analytics platform that processes real Amazon
 
 ---
 
+## Project Walkthrough
+
+[![Watch Project Walkthrough](demo/demo-thumbnail.png)](demo/product-review-intelligent-system-walkthrough.mp4)
+
+> Click the thumbnail above to watch the **5:38** narrated **1080p HD** technical walkthrough (`13.39 MB` H.264 MP4 with neural voiceover and burned-in captions) covering system architecture, the 6-category Amazon Reviews 2023 dataset & PostgreSQL schema, category-aware NLP code walkthrough with live execution, optional Gemini API design & fallback, **live interactive FastAPI Swagger UI (`GET /health`, `GET /categories`, `POST /reviews`)**, **live Streamlit dashboard navigation across categories**, Docker Compose, and `pytest` results.
+
+- Full narration script: [demo/walkthrough_script.md](demo/walkthrough_script.md)
+
+---
+
 ## Project Overview
 
 E-commerce catalogs accumulate thousands of reviews across very different product categories. Reading them manually makes it difficult to spot recurring defects, understand what buyers praise or criticize, or compare competing items objectively.
@@ -31,12 +41,6 @@ This system ingests **28,960 cleaned real-world reviews** from the official **Am
 ![Product Review Intelligent System — Streamlit Overview](screenshots/03_streamlit_overview.png)
 
 > Live Streamlit dashboard connected directly to FastAPI and PostgreSQL 15, displaying KPIs, VADER text sentiment, and category breakdown across **3,012 products** and **28,960 reviews**.
-
-A complete 7-scene technical walkthrough script and thumbnail are available inside [`demo/`](demo/):
-- Recording script: [demo/walkthrough_script.md](demo/walkthrough_script.md)
-- Thumbnail asset: [demo/demo-thumbnail.png](demo/demo-thumbnail.png)
-
-*Note: A recorded MP4 walkthrough video has not yet been uploaded to this repository. The script and thumbnail are prepared for recording a live screen-captured demo rather than substituting a screenshot slideshow.*
 
 ---
 
@@ -293,8 +297,9 @@ Product-Review-intelligent-System/
 │   └── test_api.py               # FastAPI + PostgreSQL integration tests
 ├── screenshots/                  # Genuine app, API, and EDA screenshots
 ├── demo/
-│   ├── demo-thumbnail.png        # Walkthrough video thumbnail
-│   └── walkthrough_script.md     # 7-scene live recording script
+│   ├── product-review-intelligent-system-walkthrough.mp4  # 5:38 1080p walkthrough video
+│   ├── demo-thumbnail.png                                 # Real-screenshot video thumbnail
+│   └── walkthrough_script.md                              # 7-scene narration script
 ├── main.py                       # FastAPI REST API application
 ├── schemas.py                    # Pydantic request/response schemas
 ├── requirements.txt              # Python dependencies
@@ -342,13 +347,14 @@ Comparing text-only VADER sentiment against star-rating baselines (`4–5★` Po
 - Expand metadata lookup for `Books` and `Home and Kitchen` titles.
 - Add optional transformer-based sentiment comparison (offline benchmark) alongside VADER.
 - Support custom user-defined aspect dictionaries and CSV/PDF report exports in Streamlit.
-- Record and attach the live MP4 technical walkthrough following [`demo/walkthrough_script.md`](demo/walkthrough_script.md).
+- Enable live Gemini summaries by setting `GEMINI_API_KEY` in `.env` during deployment.
 
 ---
 
 ## Documentation and Credits
 
 - **Detailed Technical Guide:** [README_WORKING.md](README_WORKING.md)
+- **Technical Walkthrough Video:** [demo/product-review-intelligent-system-walkthrough.mp4](demo/product-review-intelligent-system-walkthrough.mp4) (`5:38`, 1080p HD, `13.39 MB`)
 - **EDA Notebook:** [notebooks/review_analysis.ipynb](notebooks/review_analysis.ipynb)
 - **Walkthrough Script:** [demo/walkthrough_script.md](demo/walkthrough_script.md)
 - **Dataset Source:** [Amazon Reviews 2023 — McAuley Lab, UC San Diego](https://amazon-reviews-2023.github.io/)
