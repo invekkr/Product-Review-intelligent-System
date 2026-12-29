@@ -17,7 +17,7 @@ A multi-category e-commerce review analytics platform that processes real Amazon
 
 [![Watch Project Walkthrough](demo/demo-thumbnail.png)](demo/product-review-intelligent-system-walkthrough.mp4)
 
-> Click the thumbnail above to watch the **5:38** narrated **1080p HD** technical walkthrough (`13.39 MB` H.264 MP4 with neural voiceover and burned-in captions) covering system architecture, the 6-category Amazon Reviews 2023 dataset & PostgreSQL schema, category-aware NLP code walkthrough with live execution, optional Gemini API design & fallback, **live interactive FastAPI Swagger UI (`GET /health`, `GET /categories`, `POST /reviews`)**, **live Streamlit dashboard navigation across categories**, Docker Compose, and `pytest` results.
+> Click the thumbnail above to watch the **5:41** narrated **1080p HD** technical walkthrough (`13.96 MB` H.264 MP4 with neural voiceover and burned-in captions) covering system architecture, the 6-category Amazon Reviews 2023 dataset & PostgreSQL schema, category-aware NLP code walkthrough with live execution, **live `gemini-3.5-flash-lite` API insights & caching**, **live interactive FastAPI Swagger UI (`GET /health`, `GET /categories`, `POST /reviews`)**, **live Streamlit dashboard navigation across categories**, Docker Compose, and `pytest` results.
 
 - Full narration script: [demo/walkthrough_script.md](demo/walkthrough_script.md)
 
@@ -297,7 +297,7 @@ Product-Review-intelligent-System/
 │   └── test_api.py               # FastAPI + PostgreSQL integration tests
 ├── screenshots/                  # Genuine app, API, and EDA screenshots
 ├── demo/
-│   ├── product-review-intelligent-system-walkthrough.mp4  # 5:38 1080p walkthrough video
+│   ├── product-review-intelligent-system-walkthrough.mp4  # 5:41 1080p walkthrough video
 │   ├── demo-thumbnail.png                                 # Real-screenshot video thumbnail
 │   └── walkthrough_script.md                              # 7-scene narration script
 ├── main.py                       # FastAPI REST API application
@@ -354,7 +354,7 @@ Comparing text-only VADER sentiment against star-rating baselines (`4–5★` Po
 ## Documentation and Credits
 
 - **Detailed Technical Guide:** [README_WORKING.md](README_WORKING.md)
-- **Technical Walkthrough Video:** [demo/product-review-intelligent-system-walkthrough.mp4](demo/product-review-intelligent-system-walkthrough.mp4) (`5:38`, 1080p HD, `13.39 MB`)
+- **Technical Walkthrough Video:** [demo/product-review-intelligent-system-walkthrough.mp4](demo/product-review-intelligent-system-walkthrough.mp4) (`5:41`, 1080p HD, `13.96 MB`)
 - **EDA Notebook:** [notebooks/review_analysis.ipynb](notebooks/review_analysis.ipynb)
 - **Walkthrough Script:** [demo/walkthrough_script.md](demo/walkthrough_script.md)
 - **Dataset Source:** [Amazon Reviews 2023 — McAuley Lab, UC San Diego](https://amazon-reviews-2023.github.io/)
