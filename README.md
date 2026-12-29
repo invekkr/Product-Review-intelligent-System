@@ -148,10 +148,10 @@ All images below are genuine captures from the running FastAPI and Streamlit app
 | *Individual product metrics, star rating histogram, and sentiment split.* | *Side-by-side comparison across ratings, sentiment percentages, and complaint counts.* |
 
 ### 5. Review Explorer & Gemini Insights Panel
-| Review Explorer | Gemini Insights Panel (Graceful Fallback) |
+| Review Explorer | Live Gemini AI Insights (`gemini-3.5-flash-lite`) |
 |---|---|
 | ![Review explorer](screenshots/05_review_explorer.png) | ![Gemini insights panel](screenshots/gemini_insights_panel.png) |
-| *Filter reviews by category, keyword, sentiment, and complaint status.* | *Recurring topics chart and honest unconfigured fallback message when `GEMINI_API_KEY` is absent.* |
+| *Filter reviews by category, keyword, sentiment, and complaint status.* | *Live cached Gemini review summary rendered in Streamlit with `overall_sentiment`, `praised_features`, `common_complaints`, `product_weaknesses`, and `key_observations`.* |
 
 ### 6. FastAPI Swagger UI & Live Review Submission
 ![FastAPI Swagger documentation](screenshots/08_fastapi_swagger.png)
@@ -188,7 +188,7 @@ Edit `.env`:
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/product_reviews
 API_BASE_URL=http://127.0.0.1:8000
 GEMINI_API_KEY=your_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 ### 4. Prepare the dataset (already committed in `data/`, optional to re-run)
@@ -339,7 +339,7 @@ Comparing text-only VADER sentiment against star-rating baselines (`4–5★` Po
 **Current limitations:**
 - Lexicon-based VADER misses sarcasm and understated negative reviews (`49.69%` agreement on 1–2★ reviews).
 - Averaging multiple clauses referencing the same aspect (e.g., title + body) can soften negative aspect scores when mixed phrasing appears.
-- Live Gemini outputs require configuring your own `GEMINI_API_KEY` in `.env` (not included in the repo).
+- Live Gemini outputs require configuring your own `GEMINI_API_KEY` in `.env` (not included in the repo); verified live with `gemini-3.5-flash-lite` across summary, caching, recommendations, and comparison endpoints.
 - Only 157 of 5,000 raw `Books` reviews matched titles from the 25 MB metadata prefix; the remainder use `parent_asin` placeholders.
 - Live Docker containers were not started in this environment because Docker Desktop was stopped (compose syntax is validated).
 
